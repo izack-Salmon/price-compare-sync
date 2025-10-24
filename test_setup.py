@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 Test script to verify the Israeli Price Sync setup
 Run this to check if all components are working correctly
@@ -7,6 +8,11 @@ Run this to check if all components are working correctly
 import sys
 import os
 from datetime import datetime
+
+# Fix encoding for Windows console
+if sys.platform == 'win32':
+    import io
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 def test_imports():
     """Test that all required modules can be imported"""
